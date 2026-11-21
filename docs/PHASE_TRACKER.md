@@ -123,7 +123,7 @@ Rahul's reported owner verification and Ganpat's integration/security review wer
 ---
 
 ## Phase 3 — Harvest Marketplace
-**Target:** 13 November 2026 | **Status:** 🟡 Testing — implementation integrated; live acceptance tests pending  
+**Target:** 13 November 2026 | **Status:** 🟡 Testing — acceptance checks verified; screenshot attachment and team approval pending  
 **Owner:** Gautam; Ganpat reviews persistence and ownership rules.
 
 ### Implementation delivered
@@ -140,27 +140,28 @@ Rahul's reported owner verification and Ganpat's integration/security review wer
 Commits: `95ece85` (marketplace implementation), `16e0eb4` (Phase 2/3 audit fixes; commit reports build with zero warnings/errors).
 
 ### Live acceptance tests — Gautam to execute
-- [ ] Admin creates/edits/deactivates a crop; duplicate crop name is rejected.
-- [ ] Farmer creates a Draft lot; it appears in My Lots.
-- [ ] Farmer edits own Draft; changes persist after reload.
-- [ ] Farmer publishes the Draft; status changes to Published.
-- [ ] Farmer closes a Published lot; it disappears from buyer marketplace.
-- [ ] Farmer cannot edit Published/Closed lots.
-- [ ] A second farmer cannot view/edit another farmer's lot by changing the URL ID.
-- [ ] Required fields and zero/negative quantity or negative price are rejected.
-- [ ] Buyer sees Published lots only and can open lot details.
-- [ ] Crop/district/state/min-max quantity/min-max asking-price filters return expected rows.
-- [ ] Draft/Closed lots are not shown, including direct buyer detail URL.
-- [ ] Anonymous and wrong-role access is denied/redirected.
+- [x] Admin creates/edits/deactivates a crop; duplicate crop name is rejected.
+- [x] Farmer creates a Draft lot; it appears in My Lots.
+- [x] Farmer edits own Draft; changes persist after reload.
+- [x] Farmer publishes the Draft; status changes to Published.
+- [x] Farmer closes a Published lot; it disappears from buyer marketplace.
+- [x] Farmer cannot edit Published/Closed lots.
+- [x] A second farmer cannot view/edit another farmer's lot by changing the URL ID.
+- [x] Required fields and zero/negative quantity or negative price are rejected.
+- [x] Buyer sees Published lots only and can open lot details.
+- [x] Crop/district/state/min-max quantity/min-max asking-price filters return expected rows.
+- [x] Draft/Closed lots are not shown, including direct buyer detail URL.
+- [x] Anonymous and wrong-role access is denied/redirected.
 - [x] Latest `dotnet build .\BhaavBridge.sln` succeeded on Ganpat's machine on 21 November 2026 after pulling `33d476f`.
 - [x] Database smoke check passed after the latest `main` pull on 21 November 2026.
-- [ ] Add screenshots and test outcomes to [Issue #4](https://github.com/Ganpatsingh05/BhaavBridge/issues/4).
+- [x] Live acceptance checks verified by Ganpat; screenshots captured and saved locally.
+- [ ] Attach screenshots and final test evidence to [Issue #4](https://github.com/Ganpatsingh05/BhaavBridge/issues/4).
 
 ### Scope note
 Published/commercial lots are closed rather than hard-deleted to preserve history. Offer submission belongs to Phase 4.
 
 ### Exit criteria
-Gautam completes the live marketplace matrix, Ganpat reviews ownership and persistence evidence, and the team approves Issue #4.
+Acceptance checks have been verified by Ganpat. Attach the saved crop catalogue, farmer lot lifecycle and buyer marketplace screenshots to Issue #4; Gautam records/acknowledges results; Ganpat reviews the evidence and the team records approval.
 
 ---
 
@@ -357,7 +358,7 @@ Ganpat ran the database smoke check after the latest Phase 5/6 additions. Result
 ## Audit summary — 21 November 2026
 
 - **Completed phase gates:** 0, 1, 2, 4 and 5.
-- **Still open:** Phase 3 marketplace acceptance evidence/sign-off; Phase 7 live browser regression and visual acceptance; Phase 8 final QA/submission. Phase 6 API/Postman testing was verified and marked Done on 21 November 2026.
+- **Still open:** Phase 3 screenshot attachment/team sign-off; Phase 7 live browser regression and visual acceptance; Phase 8 final QA/submission. Phase 6 API/Postman testing was verified and marked Done on 21 November 2026.
 - **Repository integration:** no open PRs; latest `main` commit is `33d476f`.
 - **Latest local verification:** build succeeded, database smoke check passed, and the web application started at `http://localhost:5070`.
 - **Do not mark Phases 3, 7 or 8 Done yet.** Their outstanding tests/evidence are listed in their sections. Phase 6 is Done.
