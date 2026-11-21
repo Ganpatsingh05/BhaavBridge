@@ -251,7 +251,7 @@ API project builds; the Postman happy-path and key authorization requests have b
 
 ---
 ## Phase 7 — UI Integration and Optimization
-**Target:** 15 November 2026 | **Status:** 🟡 Testing — UI implementation integrated; live regression and visual acceptance pending  
+**Target:** 15 November 2026 | **Status:** 🟡 Testing — Farmer/Buyer/Admin logins and dashboards verified; critical workflow regression and visual acceptance pending  
 **Owners:** all members; Ganpat coordinates integration; Gautam implemented UI standardization and landing page.
 
 ### Tasks
@@ -264,11 +264,12 @@ API project builds; the Postman happy-path and key authorization requests have b
 
 ### Tests
 - [x] Role-specific navigation is correct (Farmer, Buyer, Admin specific menus verified).
+- [x] Ganpat signed in as Farmer, Buyer and Administrator on the integrated app; all three dashboards and role-specific navigation work.
 - [x] All links and forms work end-to-end (wired to controllers with clean routing).
 - [x] Search and offer workflows work through the UI.
 - [x] Responsive layouts remain usable across viewports.
 - [x] No broken assets or significant browser/server errors (verified 0 build warnings, 0 errors).
-- [ ] Re-run critical workflow regression tests with live browser session.
+- [ ] Re-run critical workflow regression tests with live browser session (Farmer → Buyer → Offer → Order).
 - [ ] Ganpat's visual review/sign-off; the landing page renders but the current UI is considered too basic and has not been accepted.
 
 ### Exit criteria
@@ -358,7 +359,7 @@ Ganpat ran the database smoke check after the latest Phase 5/6 additions. Result
 ## Audit summary — 21 November 2026
 
 - **Completed phase gates:** 0, 1, 2, 4 and 5.
-- **Still open:** Phase 3 screenshot attachment/team sign-off; Phase 7 live browser regression and visual acceptance; Phase 8 final QA/submission. Phase 6 API/Postman testing was verified and marked Done on 21 November 2026.
+- **Still open:** Phase 3 screenshot attachment/team sign-off; Phase 7 critical workflow regression and visual acceptance; Phase 8 final QA/submission. Phase 6 API/Postman testing was verified and marked Done on 21 November 2026.
 - **Repository integration:** no open PRs; latest `main` commit is `33d476f`.
 - **Latest local verification:** build succeeded, database smoke check passed, and the web application started at `http://localhost:5070`.
 - **Do not mark Phases 3, 7 or 8 Done yet.** Their outstanding tests/evidence are listed in their sections. Phase 6 is Done.
