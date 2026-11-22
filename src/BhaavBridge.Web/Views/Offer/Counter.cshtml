@@ -1,87 +1,79 @@
-
-@model CounterOfferViewModel
-
+@model BhaavBridge.Web.Models.ViewModels.CounterOfferViewModel
 @{
-    ViewData["Title"] = "Counter Offer";
+    ViewData["Title"] = "Propose Counter Offer";
 }
 
-<div class="container mt-4">
-    <div class="card shadow-sm mx-auto" style="max-width: 650px;">
+<div class="container py-4" style="max-width: 680px;">
+    <!-- Breadcrumb / Back -->
+    <div class="mb-3">
+        <a asp-controller="Offer" asp-action="Incoming"
+           class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
+            Back to Incoming Offers
+        </a>
+    </div>
 
-        <div class="card-header bg-primary text-white">
-            <h4 class="mb-0">Submit Counter Offer</h4>
+    <div class="card shadow-sm border bg-white p-4">
+        <div class="bb-page-header mb-3">
+            <h2>Propose Counter Offer</h2>
+            <div class="bb-subtitle">Negotiate with the buyer by proposing your adjusted commodity rate</div>
         </div>
 
-        <div class="card-body">
+        <!-- Target Offer Reference -->
+        <div class="p-3 bg-light rounded-3 mb-4 border d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <span class="text-secondary small d-block">Negotiation Context</span>
+                <strong class="text-dark">Offer #@ViewBag.OfferId &bull; Harvest Lot #@ViewBag.LotId</strong>
+            </div>
+            <span class="badge bg-warning text-dark">Revision Mode</span>
+        </div>
 
-            <p>
-                <strong>Offer ID:</strong> #@ViewBag.OfferId
-            </p>
+        <form asp-controller="Offer"
+              asp-action="Counter"
+              asp-route-id="@ViewBag.OfferId"
+              method="post">
 
-            <p>
-                <strong>Lot ID:</strong> #@ViewBag.LotId
-            </p>
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
 
-            <div asp-validation-summary="ModelOnly"
-                 class="text-danger mb-3">
+            <div class="mb-3">
+                <label asp-for="PricePerQuintal" class="form-label">Counter Price per Quintal *</label>
+                <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input asp-for="PricePerQuintal"
+                           class="form-control"
+                           type="number"
+                           step="0.01"
+                           min="0.01"
+                           placeholder="0.00" />
+                    <span class="input-group-text">/quintal</span>
+                </div>
+                <span asp-validation-for="PricePerQuintal" class="text-danger small"></span>
+                <div class="form-text small text-muted">Propose the rate you require per quintal for this lot.</div>
             </div>
 
-            <form asp-controller="Offer"
-                  asp-action="Counter"
-                  asp-route-id="@ViewBag.OfferId"
-                  method="post">
+            <div class="mb-4">
+                <label asp-for="Message" class="form-label">Note to Buyer</label>
+                <textarea asp-for="Message"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Explain why you are adjusting the price (e.g. superior moisture content, storage grade, or transport terms)..."></textarea>
+                <span asp-validation-for="Message" class="text-danger small"></span>
+            </div>
 
-                @Html.AntiForgeryToken()
+            <div class="alert alert-light border small text-secondary mb-4 py-2">
+                Submitting this counteroffer sends the revised price directly to the buyer for their decision.
+            </div>
 
-                <div class="mb-3">
-                    <label asp-for="PricePerQuintal"
-                           class="form-label"></label>
-
-                    <div class="input-group">
-                        <span class="input-group-text">₹</span>
-
-                        <input asp-for="PricePerQuintal"
-                               class="form-control"
-                               type="number"
-                               step="0.01"
-                               min="0.01" />
-                    </div>
-
-                    <span asp-validation-for="PricePerQuintal"
-                          class="text-danger">
-                    </span>
-                </div>
-
-                <div class="mb-3">
-                    <label asp-for="Message"
-                           class="form-label"></label>
-
-                    <textarea asp-for="Message"
-                              class="form-control"
-                              rows="4"
-                              placeholder="Explain your counteroffer to the buyer...">
-                    </textarea>
-
-                    <span asp-validation-for="Message"
-                          class="text-danger">
-                    </span>
-                </div>
-
-                <div class="d-flex gap-2">
-                    <button type="submit"
-                            class="btn btn-primary">
-                        Submit Counter Offer
-                    </button>
-
-                    <a asp-controller="Offer"
-                       asp-action="Incoming"
-                       class="btn btn-secondary">
-                        Cancel
-                    </a>
-                </div>
-
-            </form>
-        </div>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary fw-semibold px-4">
+                    Send Counter Offer
+                </button>
+                <a asp-controller="Offer" asp-action="Incoming" class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
     </div>
 </div>
 

@@ -3,22 +3,28 @@
     ViewData["Title"] = "My Harvest Lots";
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>🌾 My Harvest Lots</h2>
-        <a asp-action="Create" class="btn btn-success">+ New Lot</a>
+<div class="container py-4">
+    <!-- Header -->
+    <div class="bb-page-header d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2 mb-4">
+        <div>
+            <h2>My Harvest Lots</h2>
+            <div class="bb-subtitle">Manage your produce inventory, publish listings, and monitor lot statuses</div>
+        </div>
+        <a asp-action="Create" class="btn btn-success btn-sm fw-semibold">
+            + New Harvest Lot
+        </a>
     </div>
 
     @if (TempData["SuccessMessage"] != null)
     {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
             @TempData["SuccessMessage"]
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     }
     @if (TempData["ErrorMessage"] != null)
     {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
             @TempData["ErrorMessage"]
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
@@ -26,76 +32,97 @@
 
     @if (!Model.Any())
     {
-        <div class="alert alert-info">
-            You haven't created any harvest lots yet.
-            <a asp-action="Create">Create your first lot →</a>
+        <div class="bb-empty-state">
+            <div class="bb-empty-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2l-2.218-.887zm3.564 1.426L5.596 5 8 5.961 14.154 3.5l-2.404-.961zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6zM7.443.184a1.5 1.5 0 0 1 1.114 0l6.229 2.492A1.5 1.5 0 0 1 16 4.068v9.864a1.5 1.5 0 0 1-.942 1.39l-6.23 2.492a1.5 1.5 0 0 1-1.114 0l-6.23-2.492A1.5 1.5 0 0 1 0 13.932V4.068a1.5 1.5 0 0 1 .942-1.39L7.443.184z"/></svg>
+            </div>
+            <h3>No harvest lots created yet</h3>
+            <p>List your first harvest lot to receive offers from verified buyers across the region.</p>
+            <a asp-action="Create" class="btn btn-success btn-sm">Create Harvest Lot &rarr;</a>
         </div>
     }
     else
     {
-        <div class="table-responsive">
-            <table class="table table-hover table-bordered align-middle">
-                <thead class="table-success">
-                    <tr>
-                        <th>Crop</th>
-                        <th>Variety</th>
-                        <th>Qty (qtl)</th>
-                        <th>Asking Price (₹/qtl)</th>
-                        <th>District, State</th>
-                        <th>Harvest Date</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var lot in Model)
-                    {
+        <div class="card shadow-sm border bg-white overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
                         <tr>
-                            <td><strong>@lot.CropName</strong></td>
-                            <td>@(lot.Variety ?? "—")</td>
-                            <td>@lot.QuantityQuintals.ToString("N2")</td>
-                            <td>₹@lot.AskingPricePerQuintal.ToString("N2")</td>
-                            <td>@lot.District, @lot.State</td>
-                            <td>@lot.HarvestDate.ToString("dd MMM yyyy")</td>
-                            <td>
-                                @{
-                                    var badgeClass = lot.Status switch
-                                    {
-                                        "Draft"     => "bg-secondary",
-                                        "Published" => "bg-success",
-                                        "Closed"    => "bg-dark",
-                                        _           => "bg-secondary"
-                                    };
-                                }
-                                <span class="badge @badgeClass">@lot.Status</span>
-                            </td>
-                            <td class="d-flex flex-wrap gap-1">
-                                <a asp-action="Details" asp-route-id="@lot.ProduceLotId"
-                                   class="btn btn-sm btn-outline-info">View</a>
-
-                                @if (lot.Status == "Draft")
-                                {
-                                    <a asp-action="Edit" asp-route-id="@lot.ProduceLotId"
-                                       class="btn btn-sm btn-outline-primary">Edit</a>
-
-                                    <form asp-action="Publish" asp-route-id="@lot.ProduceLotId" method="post"
-                                          onsubmit="return confirm('Publish this lot? Buyers will be able to see it.');">
-                                        <button type="submit" class="btn btn-sm btn-success">Publish</button>
-                                    </form>
-                                }
-
-                                @if (lot.Status != "Closed")
-                                {
-                                    <form asp-action="Close" asp-route-id="@lot.ProduceLotId" method="post"
-                                          onsubmit="return confirm('Close this lot? It will no longer appear on the marketplace.');">
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">Close</button>
-                                    </form>
-                                }
-                            </td>
+                            <th>Crop &amp; Variety</th>
+                            <th>Quantity</th>
+                            <th>Asking Price</th>
+                            <th>Location</th>
+                            <th>Harvest Date</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @foreach (var lot in Model)
+                        {
+                            var badgeClass = lot.Status switch
+                            {
+                                "Draft"     => "bg-secondary",
+                                "Published" => "bg-success",
+                                "Closed"    => "bg-dark",
+                                _           => "bg-secondary"
+                            };
+
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold text-dark">@lot.CropName</div>
+                                    @if (!string.IsNullOrWhiteSpace(lot.Variety))
+                                    {
+                                        <div class="text-secondary small">Variety: @lot.Variety</div>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="fw-semibold">@lot.QuantityQuintals.ToString("N2")</span>
+                                    <span class="text-secondary small">qtl</span>
+                                </td>
+                                <td>
+                                    <span class="fw-semibold text-success">₹@lot.AskingPricePerQuintal.ToString("N2")</span>
+                                    <span class="text-secondary small">/qtl</span>
+                                </td>
+                                <td>
+                                    <span class="small">@lot.District, @lot.State</span>
+                                </td>
+                                <td>
+                                    <span class="small text-secondary">@lot.HarvestDate.ToString("dd MMM yyyy")</span>
+                                </td>
+                                <td>
+                                    <span class="badge @badgeClass">@lot.Status</span>
+                                </td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex gap-1 flex-wrap justify-content-end">
+                                        <a asp-action="Details" asp-route-id="@lot.ProduceLotId"
+                                           class="btn btn-sm btn-outline-secondary">View</a>
+
+                                        @if (lot.Status == "Draft")
+                                        {
+                                            <a asp-action="Edit" asp-route-id="@lot.ProduceLotId"
+                                               class="btn btn-sm btn-outline-primary">Edit</a>
+
+                                            <form asp-action="Publish" asp-route-id="@lot.ProduceLotId" method="post" class="d-inline"
+                                                  onsubmit="return confirm('Publish this lot to the marketplace? Buyers will be able to make offers.');">
+                                                <button type="submit" class="btn btn-sm btn-success">Publish</button>
+                                            </form>
+                                        }
+
+                                        @if (lot.Status != "Closed")
+                                        {
+                                            <form asp-action="Close" asp-route-id="@lot.ProduceLotId" method="post" class="d-inline"
+                                                  onsubmit="return confirm('Close this lot? It will be removed from marketplace discovery.');">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Close</button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
         </div>
     }
 </div>

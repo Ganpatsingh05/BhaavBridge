@@ -1,139 +1,123 @@
-
 @model CreateOfferViewModel
-
 @{
     ViewData["Title"] = "Submit Offer";
     var lot = ViewBag.Lot as ProduceLot;
 }
 
-<div class="container mt-4" style="max-width: 720px;">
-    <div class="card shadow-sm">
-        <div class="card-header bg-success text-white">
-            <h4 class="mb-0">Submit Your Offer</h4>
+<div class="container py-4" style="max-width: 760px;">
+    <!-- Breadcrumb / Back -->
+    <div class="mb-3">
+        <a asp-controller="Marketplace" asp-action="Details" asp-route-id="@Model.ProduceLotId"
+           class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
+            Back to Lot Details
+        </a>
+    </div>
+
+    <div class="card shadow-sm border bg-white p-4">
+        <div class="bb-page-header mb-3">
+            <h2>Submit Purchase Offer</h2>
+            <div class="bb-subtitle">Propose your price and define logistics arrangements for this harvest lot</div>
         </div>
 
-        <div class="card-body">
-
-            @if (lot != null)
-            {
-                <div class="alert alert-light border">
-                    <h5>@lot.Crop?.Name</h5>
-
-                    <p class="mb-1">
-                        <strong>Quantity:</strong>
-                        @lot.QuantityQuintals.ToString("N3") quintals
-                    </p>
-
-                    <p class="mb-1">
-                        <strong>Farmer's Asking Price:</strong>
-                        ₹@lot.AskingPricePerQuintal.ToString("N2") per quintal
-                    </p>
-
-                    <p class="mb-0">
-                        <strong>Location:</strong>
-                        @lot.District, @lot.State
-                    </p>
+        @if (lot != null)
+        {
+            <!-- Lot Target Overview -->
+            <div class="p-3 bg-light rounded-3 mb-4 border">
+                <div class="d-flex justify-content-between align-items-baseline mb-2">
+                    <h5 class="fw-bold mb-0 text-dark">@lot.Crop?.Name</h5>
+                    <span class="badge bg-success-subtle text-success">Target Lot #@lot.ProduceLotId</span>
                 </div>
-            }
-
-            <form asp-action="Create" method="post">
-
-                <div asp-validation-summary="ModelOnly"
-                     class="text-danger mb-3"></div>
-
-                <input asp-for="ProduceLotId" type="hidden" />
-
-                <div class="mb-3">
-                    <label asp-for="PricePerQuintal"
-                           class="form-label"></label>
-
-                    <input asp-for="PricePerQuintal"
-                           class="form-control"
-                           type="number"
-                           step="0.01"
-                           min="0" />
-
-                    <span asp-validation-for="PricePerQuintal"
-                          class="text-danger"></span>
+                <div class="row g-2 text-secondary small">
+                    <div class="col-sm-4">
+                        <span>Total Volume:</span> <strong class="text-dark">@lot.QuantityQuintals.ToString("N3") qtl</strong>
+                    </div>
+                    <div class="col-sm-4">
+                        <span>Farmer Asking Price:</span> <strong class="text-success">₹@lot.AskingPricePerQuintal.ToString("N2")/qtl</strong>
+                    </div>
+                    <div class="col-sm-4">
+                        <span>Location:</span> <strong class="text-dark">@lot.District, @lot.State</strong>
+                    </div>
                 </div>
+            </div>
+        }
 
-                <hr />
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+            <input asp-for="ProduceLotId" type="hidden" />
 
-                <h5>Estimated Farmer Costs</h5>
+            <div class="bb-form-section mt-0">Offer Pricing</div>
 
-                <div class="mb-3">
-                    <label asp-for="TransportationCost"
-                           class="form-label"></label>
+            <div class="mb-3">
+                <label asp-for="PricePerQuintal" class="form-label">Offered Price per Quintal *</label>
+                <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input asp-for="PricePerQuintal" class="form-control" type="number" step="0.01" min="0.01" placeholder="0.00" />
+                    <span class="input-group-text">/quintal</span>
+                </div>
+                <span asp-validation-for="PricePerQuintal" class="text-danger small"></span>
+                <div class="form-text small text-muted">This proposed rate applies to the entire @(lot?.QuantityQuintals.ToString("N2") ?? "lot") quintals.</div>
+            </div>
 
-                    <input asp-for="TransportationCost"
-                           class="form-control"
-                           type="number"
-                           step="0.01"
-                           min="0" />
+            <div class="bb-form-section">Logistics &amp; Operational Costs (Farmer-Borne Deductions)</div>
+            <p class="text-secondary small mb-3">
+                Specify any logistics expenses that will be deducted from gross proceeds to calculate the farmer's estimated Net Daam.
+            </p>
 
-                    <span asp-validation-for="TransportationCost"
-                          class="text-danger"></span>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="TransportationCost" class="form-label">Haulage / Transport (₹)</label>
+                    <div class="input-group">
+                        <span class="input-group-text">₹</span>
+                        <input asp-for="TransportationCost" class="form-control" type="number" step="0.01" min="0" value="0.00" />
+                    </div>
+                    <span asp-validation-for="TransportationCost" class="text-danger small"></span>
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="LoadingCost"
-                           class="form-label"></label>
-
-                    <input asp-for="LoadingCost"
-                           class="form-control"
-                           type="number"
-                           step="0.01"
-                           min="0" />
-
-                    <span asp-validation-for="LoadingCost"
-                          class="text-danger"></span>
+                <div class="col-md-4">
+                    <label asp-for="LoadingCost" class="form-label">Loading &amp; Handling (₹)</label>
+                    <div class="input-group">
+                        <span class="input-group-text">₹</span>
+                        <input asp-for="LoadingCost" class="form-control" type="number" step="0.01" min="0" value="0.00" />
+                    </div>
+                    <span asp-validation-for="LoadingCost" class="text-danger small"></span>
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="OtherFarmerCost"
-                           class="form-label"></label>
-
-                    <input asp-for="OtherFarmerCost"
-                           class="form-control"
-                           type="number"
-                           step="0.01"
-                           min="0" />
-
-                    <span asp-validation-for="OtherFarmerCost"
-                          class="text-danger"></span>
+                <div class="col-md-4">
+                    <label asp-for="OtherFarmerCost" class="form-label">Other Expenses (₹)</label>
+                    <div class="input-group">
+                        <span class="input-group-text">₹</span>
+                        <input asp-for="OtherFarmerCost" class="form-control" type="number" step="0.01" min="0" value="0.00" />
+                    </div>
+                    <span asp-validation-for="OtherFarmerCost" class="text-danger small"></span>
                 </div>
+            </div>
 
-                <div class="mb-3">
-                    <label asp-for="Message"
-                           class="form-label"></label>
+            <div class="bb-form-section">Notes &amp; Terms for Farmer</div>
 
-                    <textarea asp-for="Message"
-                              class="form-control"
-                              rows="3"></textarea>
+            <div class="mb-3">
+                <label asp-for="Message" class="form-label">Offer Terms &amp; Dispatch Instructions</label>
+                <textarea asp-for="Message" class="form-control" rows="3"
+                          placeholder="Specify pickup timeline, packaging terms, weighing arrangements, or payment terms."></textarea>
+                <span asp-validation-for="Message" class="text-danger small"></span>
+            </div>
 
-                    <span asp-validation-for="Message"
-                          class="text-danger"></span>
-                </div>
+            <div class="alert alert-info py-2 small mb-4">
+                <strong>Net Daam Disclosure:</strong> Final farmer proceeds depend on agreed commodity rates minus verified expenses. Net Daam is an estimate to enable fair comparison.
+            </div>
 
-                <div class="alert alert-info">
-                    The offer will cover the complete quantity of this lot.
-                    The final farmer proceeds depend on the agreed price
-                    and estimated farmer costs.
-                </div>
-
-                <button type="submit" class="btn btn-success">
-                    Submit Offer
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary fw-semibold px-4">
+                    Submit Formal Offer
                 </button>
-
                 <a asp-controller="Marketplace"
                    asp-action="Details"
                    asp-route-id="@Model.ProduceLotId"
-                   class="btn btn-secondary">
+                   class="btn btn-outline-secondary">
                     Cancel
                 </a>
-
-            </form>
-        </div>
+            </div>
+        </form>
     </div>
 </div>
 

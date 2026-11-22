@@ -1,54 +1,45 @@
-
 @model IEnumerable<BhaavBridge.Web.Models.ViewModels.BuyerOfferViewModel>
-
 @{
-    ViewData["Title"] = "My Offers";
+    ViewData["Title"] = "My Offers & Negotiations";
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="container py-4">
+    <!-- Header -->
+    <div class="bb-page-header d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2 mb-4">
         <div>
-            <h2>My Offers</h2>
-            <p class="text-muted mb-0">
-                Track your offers, farmer counteroffers and negotiated prices.
-            </p>
+            <h2>My Submitted Offers</h2>
+            <div class="bb-subtitle">Track your purchase bids, negotiate counteroffers, and review historical revisions</div>
         </div>
-
-        <a asp-controller="Marketplace"
-           asp-action="Index"
-           class="btn btn-outline-primary">
-            Browse Marketplace
+        <a asp-controller="Marketplace" asp-action="Index" class="btn btn-outline-primary btn-sm">
+            Browse Marketplace &rarr;
         </a>
     </div>
 
     @if (TempData["SuccessMessage"] != null)
     {
-        <div class="alert alert-success">
+        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
             @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     }
 
     @if (TempData["ErrorMessage"] != null)
     {
-        <div class="alert alert-danger">
+        <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
             @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     }
 
     @if (Model == null || !Model.Any())
     {
-        <div class="card shadow-sm">
-            <div class="card-body text-center py-5">
-                <h5>No offers submitted yet</h5>
-                <p class="text-muted">
-                    Browse the marketplace and submit your first offer.
-                </p>
-                <a asp-controller="Marketplace"
-                   asp-action="Index"
-                   class="btn btn-primary">
-                    Browse Marketplace
-                </a>
+        <div class="bb-empty-state">
+            <div class="bb-empty-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2zM9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5v2z"/><path d="M4.5 7.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5z"/></svg>
             </div>
+            <h3>No purchase offers submitted yet</h3>
+            <p>Browse available harvest lots on the marketplace and submit your first bid.</p>
+            <a asp-controller="Marketplace" asp-action="Index" class="btn btn-primary btn-sm">Explore Marketplace &rarr;</a>
         </div>
     }
     else
@@ -57,154 +48,145 @@
         {
             var statusClass = offer.Status switch
             {
-                "Accepted" => "bg-success",
-                "Rejected" => "bg-danger",
+                "Accepted"  => "bg-success",
+                "Rejected"  => "bg-danger",
                 "Countered" => "bg-warning text-dark",
-                _ => "bg-secondary"
+                _           => "bg-secondary"
             };
 
-            <div class="card shadow-sm mb-4">
+            <div class="card shadow-sm border mb-4 bg-white overflow-hidden">
                 <div class="card-header bg-light d-flex justify-content-between align-items-center">
                     <div>
-                        <strong>Offer #@offer.OfferId</strong>
-                        <span class="text-muted ms-2">
-                            Lot #@offer.ProduceLotId
-                        </span>
+                        <strong class="text-dark">Offer #@offer.OfferId</strong>
+                        <span class="text-secondary small ms-2">Target Lot #@offer.ProduceLotId &bull; @offer.CropName</span>
                     </div>
-
-                    <span class="badge @statusClass">
-                        @offer.Status
-                    </span>
+                    <span class="badge @statusClass">@offer.Status</span>
                 </div>
 
                 <div class="card-body">
-                    <div class="row g-3">
+                    <div class="row g-3 mb-3">
                         <div class="col-md-6">
-                            <h5>@offer.CropName</h5>
-                            <p class="mb-1">
-                                <strong>Farmer:</strong> @offer.FarmerName
-                            </p>
-                            <p class="mb-1">
-                                <strong>Quantity:</strong>
-                                @offer.QuantityQuintals.ToString("N2") quintals
-                            </p>
-                            <p class="mb-1">
-                                <strong>Submitted:</strong>
-                                @offer.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")
-                            </p>
+                            <h5 class="fw-bold text-dark mb-2">@offer.CropName</h5>
+                            <div class="text-secondary small mb-1">
+                                Farmer: <strong class="text-dark">@offer.FarmerName</strong>
+                            </div>
+                            <div class="text-secondary small mb-1">
+                                Volume: <strong class="text-dark">@offer.QuantityQuintals.ToString("N2") quintals</strong>
+                            </div>
+                            <div class="text-secondary small">
+                                Submitted: @offer.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")
+                            </div>
                         </div>
 
                         <div class="col-md-6">
-                            <p class="mb-1">
-                                <strong>Original offer:</strong>
-                                ₹@offer.OriginalPricePerQuintal.ToString("N2") / quintal
-                            </p>
-                            <p class="mb-1">
-                                <strong>Current negotiated price:</strong>
-                                ₹@offer.CurrentPricePerQuintal.ToString("N2") / quintal
-                            </p>
-                            <p class="mb-1">
-                                <strong>Gross value:</strong>
-                                ₹@offer.GrossValue.ToString("N2")
-                            </p>
-                            <p class="mb-1">
-                                <strong>Estimated farmer costs:</strong>
-                                ₹@offer.TotalEstimatedCosts.ToString("N2")
-                            </p>
-                            <p class="mb-1 text-success">
-                                <strong>Estimated Net Daam:</strong>
-                                ₹@offer.NetDaam.ToString("N2")
-                            </p>
+                            <div class="p-3 bg-light rounded-3 border">
+                                <div class="row g-2 small">
+                                    <div class="col-6">
+                                        <span class="text-secondary d-block">Initial Bid Rate:</span>
+                                        <strong class="text-dark">₹@offer.OriginalPricePerQuintal.ToString("N2")/qtl</strong>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="text-secondary d-block">Current Active Rate:</span>
+                                        <strong class="text-primary fs-6">₹@offer.CurrentPricePerQuintal.ToString("N2")/qtl</strong>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="text-secondary d-block">Gross Lot Total:</span>
+                                        <span class="text-dark">₹@offer.GrossValue.ToString("N2")</span>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="text-secondary d-block">Deducted Costs:</span>
+                                        <span class="text-danger">&minus;₹@offer.TotalEstimatedCosts.ToString("N2")</span>
+                                    </div>
+                                    <div class="col-12 pt-1 border-top">
+                                        <span class="text-secondary d-block">Farmer Estimated Net Daam:</span>
+                                        <strong class="text-success fs-6">₹@offer.NetDaam.ToString("N2")</strong>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     @if (!string.IsNullOrWhiteSpace(offer.Message))
                     {
-                        <div class="alert alert-light border mt-3 mb-3">
-                            <strong>Latest message:</strong>
-                            @offer.Message
+                        <div class="p-2 px-3 bg-light rounded border mb-3 small">
+                            <strong class="text-dark d-block mb-1">Latest Communication:</strong>
+                            <span class="text-secondary">@offer.Message</span>
                         </div>
                     }
 
                     @if (offer.Revisions.Any())
                     {
-                        <hr />
-
-                        <h6 class="mb-3">Offer Negotiation History</h6>
-
-                        <div class="table-responsive">
-                            <table class="table table-sm table-bordered align-middle">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>Revision</th>
-                                        <th>Proposed By</th>
-                                        <th>Price / Quintal</th>
-                                        <th>Quantity</th>
-                                        <th>Costs</th>
-                                        <th>Message</th>
-                                        <th>Date</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach (var revision in offer.Revisions.OrderBy(r => r.RevisionNumber))
-                                    {
+                        <div class="mt-3 pt-3 border-top">
+                            <h6 class="fw-semibold small text-uppercase tracking-wider text-secondary mb-2">Negotiation &amp; Revision Log</h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-bordered align-middle mb-0">
+                                    <thead>
                                         <tr>
-                                            <td>@revision.RevisionNumber</td>
-                                            <td>@revision.ProposedByName</td>
-                                            <td>₹@revision.ProposedPricePerQuintal.ToString("N2")</td>
-                                            <td>@revision.ProposedQuantityQuintals.ToString("N2")</td>
-                                            <td>
-                                                ₹@((revision.TransportationCost +
-                                                    revision.LoadingCost +
-                                                    revision.OtherFarmerCost).ToString("N2"))
-                                            </td>
-                                            <td>@(string.IsNullOrWhiteSpace(revision.Message) ? "—" : revision.Message)</td>
-                                            <td>
-                                                @revision.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")
-                                            </td>
+                                            <th>Rev</th>
+                                            <th>Originator</th>
+                                            <th>Rate / Quintal</th>
+                                            <th>Quantity</th>
+                                            <th>Total Costs</th>
+                                            <th>Notes</th>
+                                            <th>Timestamp</th>
                                         </tr>
-                                    }
-                                </tbody>
-                            </table>
-                        </div>
-                    }
-
-                    @if (offer.Status == "Countered")
-                    {
-                        <div class="alert alert-warning mt-3 mb-3">
-                            <strong>Farmer counteroffer received.</strong>
-                            Review the latest negotiated price above.
-                        </div>
-
-                        <div class="d-flex gap-2">
-                            <form asp-controller="Offer"
-                                  asp-action="AcceptCounter"
-                                  asp-route-id="@offer.OfferId"
-                                  method="post">
-                                @Html.AntiForgeryToken()
-
-                                <button type="submit"
-                                        class="btn btn-success"
-                                        onclick="return confirm('Accept the farmer counteroffer and create an order?');">
-                                    Accept Counteroffer
-                                </button>
-                            </form>
-
-                            <form asp-controller="Offer"
-                                  asp-action="RejectCounter"
-                                  asp-route-id="@offer.OfferId"
-                                  method="post">
-                                @Html.AntiForgeryToken()
-
-                                <button type="submit"
-                                        class="btn btn-outline-danger"
-                                        onclick="return confirm('Reject this farmer counteroffer?');">
-                                    Reject Counteroffer
-                                </button>
-                            </form>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var revision in offer.Revisions.OrderBy(r => r.RevisionNumber))
+                                        {
+                                            <tr>
+                                                <td>#@revision.RevisionNumber</td>
+                                                <td class="fw-medium">@revision.ProposedByName</td>
+                                                <td class="fw-semibold text-dark">₹@revision.ProposedPricePerQuintal.ToString("N2")</td>
+                                                <td>@revision.ProposedQuantityQuintals.ToString("N2") qtl</td>
+                                                <td class="text-danger">&minus;₹@((revision.TransportationCost + revision.LoadingCost + revision.OtherFarmerCost).ToString("N2"))</td>
+                                                <td class="small">@(string.IsNullOrWhiteSpace(revision.Message) ? "—" : revision.Message)</td>
+                                                <td class="small text-secondary">@revision.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     }
                 </div>
+
+                @if (offer.Status == "Countered")
+                {
+                    <div class="card-footer bg-light border-top p-3">
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                            <div>
+                                <span class="fw-semibold text-dark">Farmer Counteroffer Received</span>
+                                <div class="text-secondary small">The grower has proposed revised terms. Accept to establish an order, or decline.</div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <form asp-controller="Offer"
+                                      asp-action="AcceptCounter"
+                                      asp-route-id="@offer.OfferId"
+                                      method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit"
+                                            class="btn btn-success btn-sm fw-semibold"
+                                            onclick="return confirm('Accept this farmer counteroffer? This establishes a confirmed purchase order.');">
+                                        Accept Counteroffer
+                                    </button>
+                                </form>
+
+                                <form asp-controller="Offer"
+                                      asp-action="RejectCounter"
+                                      asp-route-id="@offer.OfferId"
+                                      method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit"
+                                            class="btn btn-outline-danger btn-sm"
+                                            onclick="return confirm('Decline this farmer counteroffer?');">
+                                        Decline
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
             </div>
         }
     }

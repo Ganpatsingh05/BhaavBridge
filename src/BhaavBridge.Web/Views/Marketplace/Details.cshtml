@@ -1,72 +1,96 @@
 @model BhaavBridge.Web.Models.ViewModels.ProduceLotSummaryViewModel
 @{
-    ViewData["Title"] = $"{Model.CropName} — Lot Details";
+    ViewData["Title"] = $"{Model.CropName} — Harvest Lot #{Model.ProduceLotId}";
 }
 
-<div class="container mt-4" style="max-width:720px;">
-    <div class="card shadow-sm">
-        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
-            <h4 class="mb-0">🌾 @Model.CropName
+<div class="container py-4" style="max-width: 820px;">
+    <!-- Breadcrumb / Back button -->
+    <div class="mb-3">
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
+            Back to Marketplace
+        </a>
+    </div>
+
+    <div class="bb-detail-card shadow-sm">
+        <div class="bb-detail-header">
+            <div>
+                <h2 class="text-white">@Model.CropName</h2>
                 @if (!string.IsNullOrWhiteSpace(Model.Variety))
-                { <small class="text-white-50 fs-6">— @Model.Variety</small> }
-            </h4>
-            <span class="badge bg-light text-dark">Published</span>
+                {
+                    <span class="text-white-50 small">Variety: @Model.Variety</span>
+                }
+            </div>
+            <span class="badge bg-light text-dark fw-semibold px-3 py-1">Available Listing</span>
         </div>
-        <div class="card-body">
-            <dl class="row">
-                <dt class="col-sm-4">Quality Grade</dt>
-                <dd class="col-sm-8">@(Model.QualityGrade ?? "—")</dd>
 
-                <dt class="col-sm-4">Quantity Available</dt>
-                <dd class="col-sm-8"><strong>@Model.QuantityQuintals.ToString("N2") quintals</strong></dd>
+        <div class="bb-detail-body">
+            <!-- Key Figures Summary Banner -->
+            <div class="row g-3 p-3 bg-light rounded-3 mb-4 border">
+                <div class="col-6 col-md-3">
+                    <span class="text-secondary small d-block">Quantity Available</span>
+                    <strong class="fs-5 text-dark">@Model.QuantityQuintals.ToString("N2")</strong>
+                    <span class="text-secondary small">quintals</span>
+                </div>
+                <div class="col-6 col-md-3">
+                    <span class="text-secondary small d-block">Asking Price</span>
+                    <strong class="fs-5 text-success">₹@Model.AskingPricePerQuintal.ToString("N2")</strong>
+                    <span class="text-secondary small">/qtl</span>
+                </div>
+                <div class="col-6 col-md-3">
+                    <span class="text-secondary small d-block">Est. Gross Lot Value</span>
+                    <strong class="fs-5 text-dark">₹@((Model.AskingPricePerQuintal * Model.QuantityQuintals).ToString("N2"))</strong>
+                </div>
+                <div class="col-6 col-md-3">
+                    <span class="text-secondary small d-block">Quality Grade</span>
+                    <span class="badge bg-secondary-subtle text-dark fs-6 mt-1">@(Model.QualityGrade ?? "Standard FAQ")</span>
+                </div>
+            </div>
 
+            <!-- Detailed Specifications -->
+            <h5 class="fw-semibold mb-3">Harvest &amp; Origin Details</h5>
+            <dl class="row bb-dl border-bottom pb-3 mb-3">
                 <dt class="col-sm-4">Harvest Date</dt>
-                <dd class="col-sm-8">@Model.HarvestDate.ToString("dd MMM yyyy")</dd>
+                <dd class="col-sm-8">@Model.HarvestDate.ToString("dd MMMM yyyy")</dd>
 
-                <dt class="col-sm-4">Location</dt>
+                <dt class="col-sm-4">Location (Mandi Zone)</dt>
                 <dd class="col-sm-8">@Model.District, @Model.State</dd>
 
-                <dt class="col-sm-4">Asking Price</dt>
-                <dd class="col-sm-8">
-                    <strong class="fs-5 text-success">₹@Model.AskingPricePerQuintal.ToString("N2")</strong>
-                    <span class="text-muted small">per quintal</span>
-                </dd>
-
-                <dt class="col-sm-4">Gross Value (est.)</dt>
-                <dd class="col-sm-8">
-                    ₹@((Model.AskingPricePerQuintal * Model.QuantityQuintals).ToString("N2"))
-                    <span class="text-muted small">(at asking price)</span>
-                </dd>
-
-                <dt class="col-sm-4">Farmer</dt>
+                <dt class="col-sm-4">Producer / Farmer</dt>
                 <dd class="col-sm-8">@Model.FarmerName</dd>
 
-                <dt class="col-sm-4">Listed On</dt>
+                <dt class="col-sm-4">Date Listed</dt>
                 <dd class="col-sm-8">@Model.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</dd>
 
                 @if (!string.IsNullOrWhiteSpace(Model.Description))
                 {
-                    <dt class="col-sm-4">Description</dt>
+                    <dt class="col-sm-4">Lot Description &amp; Quality Notes</dt>
                     <dd class="col-sm-8">@Model.Description</dd>
                 }
             </dl>
 
-           <div class="alert alert-success mt-3 mb-0">
-    <h6>Interested in this lot?</h6>
-    <p class="mb-2">
-        Submit your proposed price to the farmer.
-    </p>
-
-    <a asp-controller="Offer"
-       asp-action="Create"
-       asp-route-produceLotId="@Model.ProduceLotId"
-       class="btn btn-success">
-        Make an Offer
-    </a>
-</div>
+            <!-- Offer Action Callout -->
+            <div class="card p-4 border-0" style="background: var(--bb-surface); border-radius: var(--bb-radius);">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                    <div>
+                        <h5 class="fw-bold mb-1" style="color: var(--bb-primary);">Ready to acquire this harvest lot?</h5>
+                        <p class="text-secondary small mb-0">
+                            Submit a formal offer proposing your commodity price alongside transportation and handling terms.
+                        </p>
+                    </div>
+                    <a asp-controller="Offer"
+                       asp-action="Create"
+                       asp-route-produceLotId="@Model.ProduceLotId"
+                       class="btn btn-primary fw-semibold px-4 py-2 text-nowrap">
+                        Submit Offer &rarr;
+                    </a>
+                </div>
+            </div>
         </div>
-        <div class="card-footer bg-transparent">
-            <a asp-action="Index" class="btn btn-secondary">← Back to Marketplace</a>
+
+        <div class="bb-detail-footer d-flex justify-content-between align-items-center">
+            <span class="text-secondary small">Lot #@Model.ProduceLotId</span>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Return to Marketplace</a>
         </div>
     </div>
 </div>

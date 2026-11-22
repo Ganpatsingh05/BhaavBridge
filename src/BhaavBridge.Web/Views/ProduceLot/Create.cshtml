@@ -3,81 +3,106 @@
     ViewData["Title"] = "Create Harvest Lot";
 }
 
-<div class="container mt-4" style="max-width:680px;">
-    <h2>🌾 Create New Harvest Lot</h2>
-    <p class="text-muted">Fill in the details below. The lot will be saved as a <strong>Draft</strong> first.</p>
-    <hr />
+<div class="container py-4" style="max-width: 760px;">
+    <!-- Breadcrumb / Back -->
+    <div class="mb-3">
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
+            Back to My Lots
+        </a>
+    </div>
 
-    <form asp-action="Create" method="post">
-        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+    <div class="card shadow-sm border bg-white p-4">
+        <div class="bb-page-header mb-3">
+            <h2>Create New Harvest Lot</h2>
+            <div class="bb-subtitle">The lot will be saved as a <strong>Draft</strong>. You can review and publish it when ready.</div>
+        </div>
 
-        <div class="row g-3">
-            <div class="col-md-6">
-                <label asp-for="CropId" class="form-label fw-semibold">Crop *</label>
-                <select asp-for="CropId" asp-items="Model.CropSelectList" class="form-select">
-                    <option value="">— Select Crop —</option>
-                </select>
-                <span asp-validation-for="CropId" class="text-danger small"></span>
-            </div>
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
 
-            <div class="col-md-6">
-                <label asp-for="Variety" class="form-label fw-semibold">Variety</label>
-                <input asp-for="Variety" class="form-control" placeholder="e.g. Basmati, Durum" />
-                <span asp-validation-for="Variety" class="text-danger small"></span>
-            </div>
+            <div class="bb-form-section mt-0">Crop &amp; Quality Specifications</div>
 
-            <div class="col-md-6">
-                <label asp-for="QualityGrade" class="form-label fw-semibold">Quality Grade</label>
-                <input asp-for="QualityGrade" class="form-control" placeholder="e.g. Grade A, FAQ" />
-                <span asp-validation-for="QualityGrade" class="text-danger small"></span>
-            </div>
-
-            <div class="col-md-6">
-                <label asp-for="QuantityQuintals" class="form-label fw-semibold">Quantity (quintals) *</label>
-                <input asp-for="QuantityQuintals" type="number" step="0.001" min="0.001" class="form-control" />
-                <span asp-validation-for="QuantityQuintals" class="text-danger small"></span>
-            </div>
-
-            <div class="col-md-6">
-                <label asp-for="HarvestDate" class="form-label fw-semibold">Harvest Date *</label>
-                <input asp-for="HarvestDate" type="date" class="form-control" />
-                <span asp-validation-for="HarvestDate" class="text-danger small"></span>
-            </div>
-
-            <div class="col-md-6">
-                <label asp-for="AskingPricePerQuintal" class="form-label fw-semibold">Asking Price (₹ per quintal) *</label>
-                <div class="input-group">
-                    <span class="input-group-text">₹</span>
-                    <input asp-for="AskingPricePerQuintal" type="number" step="0.01" min="0" class="form-control" />
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CropId" class="form-label">Crop Name *</label>
+                    <select asp-for="CropId" asp-items="Model.CropSelectList" class="form-select">
+                        <option value="">&mdash; Select Crop &mdash;</option>
+                    </select>
+                    <span asp-validation-for="CropId" class="text-danger small"></span>
                 </div>
-                <span asp-validation-for="AskingPricePerQuintal" class="text-danger small"></span>
+
+                <div class="col-md-6">
+                    <label asp-for="Variety" class="form-label">Variety</label>
+                    <input asp-for="Variety" class="form-control" placeholder="e.g. Sharbati, Basmati, Sonalika" />
+                    <span asp-validation-for="Variety" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="QualityGrade" class="form-label">Quality Grade</label>
+                    <input asp-for="QualityGrade" class="form-control" placeholder="e.g. Grade A, FAQ, Extra Fine" />
+                    <span asp-validation-for="QualityGrade" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="HarvestDate" class="form-label">Harvest Date *</label>
+                    <input asp-for="HarvestDate" type="date" class="form-control" />
+                    <span asp-validation-for="HarvestDate" class="text-danger small"></span>
+                </div>
             </div>
 
-            <div class="col-md-6">
-                <label asp-for="District" class="form-label fw-semibold">District *</label>
-                <input asp-for="District" class="form-control" />
-                <span asp-validation-for="District" class="text-danger small"></span>
+            <div class="bb-form-section">Quantity &amp; Baseline Pricing</div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="QuantityQuintals" class="form-label">Quantity Available (quintals) *</label>
+                    <div class="input-group">
+                        <input asp-for="QuantityQuintals" type="number" step="0.001" min="0.001" class="form-control" placeholder="0.00" />
+                        <span class="input-group-text">qtl</span>
+                    </div>
+                    <span asp-validation-for="QuantityQuintals" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="AskingPricePerQuintal" class="form-label">Asking Price per Quintal *</label>
+                    <div class="input-group">
+                        <span class="input-group-text">₹</span>
+                        <input asp-for="AskingPricePerQuintal" type="number" step="0.01" min="0.01" class="form-control" placeholder="0.00" />
+                        <span class="input-group-text">/qtl</span>
+                    </div>
+                    <span asp-validation-for="AskingPricePerQuintal" class="text-danger small"></span>
+                </div>
             </div>
 
-            <div class="col-md-6">
-                <label asp-for="State" class="form-label fw-semibold">State *</label>
-                <input asp-for="State" class="form-control" />
-                <span asp-validation-for="State" class="text-danger small"></span>
+            <div class="bb-form-section">Storage &amp; Mandi Location</div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="District" class="form-label">District *</label>
+                    <input asp-for="District" class="form-control" placeholder="e.g. Nashik" />
+                    <span asp-validation-for="District" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="State" class="form-label">State *</label>
+                    <input asp-for="State" class="form-control" placeholder="e.g. Maharashtra" />
+                    <span asp-validation-for="State" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">Description &amp; Storage Condition</label>
+                    <textarea asp-for="Description" class="form-control" rows="3"
+                              placeholder="Describe grain moisture level, storage warehouse status, packaging bags type, or sampling availability."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
             </div>
 
-            <div class="col-12">
-                <label asp-for="Description" class="form-label fw-semibold">Description</label>
-                <textarea asp-for="Description" class="form-control" rows="3"
-                          placeholder="Optional details about quality, storage, availability, etc."></textarea>
-                <span asp-validation-for="Description" class="text-danger small"></span>
+            <div class="d-flex flex-wrap gap-2 mt-4 pt-2">
+                <button type="submit" class="btn btn-success fw-semibold">Save as Draft</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
             </div>
-        </div>
-
-        <div class="mt-4">
-            <button type="submit" class="btn btn-success">Save as Draft</button>
-            <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
-        </div>
-    </form>
+        </form>
+    </div>
 </div>
 
 @section Scripts {

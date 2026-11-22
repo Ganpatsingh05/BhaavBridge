@@ -1,151 +1,218 @@
-﻿
 @{
-    ViewData["Title"] = "Home";
+    ViewData["Title"] = "Agricultural Marketplace & Net Daam Discovery";
 }
 
-<div class="container mt-4">
-
+<div class="container">
     @if (TempData["SuccessMessage"] != null)
     {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <strong>Success!</strong> @TempData["SuccessMessage"]
+        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+            <strong>Success:</strong> @TempData["SuccessMessage"]
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
     @if (TempData["ErrorMessage"] != null)
     {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
             <strong>Error:</strong> @TempData["ErrorMessage"]
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
 
     <!-- Hero Section -->
-    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm border">
-        <div class="container-fluid py-3 text-center">
-            <h1 class="display-5 fw-bold text-success">🌾 Welcome to BhaavBridge</h1>
-            <p class="lead col-md-10 mx-auto text-muted">
-                Fair-trade agricultural marketplace empowering farmers with direct buyer negotiations, 
-                transparent mandi reference rates, and estimated net realization.
-            </p>
-            <p class="fst-italic text-secondary">
-                "Know the offer. Compare the value. Make the right deal."
-            </p>
-            <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    if (User.IsInRole("Farmer"))
-                    {
-                        <a asp-controller="Dashboard" asp-action="Farmer" class="btn btn-success btn-lg">Farmer Dashboard →</a>
-                        <a asp-controller="ProduceLot" asp-action="Create" class="btn btn-outline-success btn-lg">+ List Harvest Lot</a>
-                    }
-                    else if (User.IsInRole("Buyer"))
-                    {
-                        <a asp-controller="Marketplace" asp-action="Index" class="btn btn-primary btn-lg">Browse Marketplace →</a>
-                        <a asp-controller="Dashboard" asp-action="Buyer" class="btn btn-outline-primary btn-lg">Buyer Dashboard →</a>
-                    }
-                    else if (User.IsInRole("Administrator"))
-                    {
-                        <a asp-controller="Dashboard" asp-action="Admin" class="btn btn-warning btn-lg">Admin Dashboard →</a>
-                        <a asp-controller="Crop" asp-action="Index" class="btn btn-outline-dark btn-lg">Crop Catalogue →</a>
-                    }
-                }
-                else
-                {
-                    <a asp-controller="Account" asp-action="FarmerRegister" class="btn btn-success btn-lg">Join as Farmer</a>
-                    <a asp-controller="Account" asp-action="BuyerRegister" class="btn btn-primary btn-lg">Join as Buyer</a>
-                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline-secondary btn-lg">Sign In</a>
-                }
+    <section class="bb-hero mb-5">
+        <div class="container px-4 px-md-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge bg-white text-dark mb-3 px-3 py-2 fw-semibold">Direct AgriTech Exchange</span>
+                    <h1 class="display-6 fw-bold mb-3 text-white">Direct Harvest Deals with Transparent Realization</h1>
+                    <p class="bb-tagline mb-2">
+                        BhaavBridge bridges local farmers and verified buyers with transparent negotiations, mandi reference benchmarks, and real-time Net Daam estimation.
+                    </p>
+                    <p class="bb-motto mb-4">
+                        &ldquo;Know the offer. Compare the value. Make the right deal.&rdquo;
+                    </p>
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            if (User.IsInRole("Farmer"))
+                            {
+                                <a asp-controller="Dashboard" asp-action="Farmer" class="btn btn-light btn-lg">Farmer Dashboard &rarr;</a>
+                                <a asp-controller="ProduceLot" asp-action="Create" class="btn btn-outline-light btn-lg">+ List Harvest Lot</a>
+                            }
+                            else if (User.IsInRole("Buyer"))
+                            {
+                                <a asp-controller="Marketplace" asp-action="Index" class="btn btn-light btn-lg">Browse Marketplace &rarr;</a>
+                                <a asp-controller="Dashboard" asp-action="Buyer" class="btn btn-outline-light btn-lg">Buyer Dashboard &rarr;</a>
+                            }
+                            else if (User.IsInRole("Administrator"))
+                            {
+                                <a asp-controller="Dashboard" asp-action="Admin" class="btn btn-light btn-lg">Admin Dashboard &rarr;</a>
+                                <a asp-controller="Crop" asp-action="Index" class="btn btn-outline-light btn-lg">Crop Catalogue &rarr;</a>
+                            }
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="FarmerRegister" class="btn btn-light btn-lg">Join as Farmer</a>
+                            <a asp-controller="Account" asp-action="BuyerRegister" class="btn btn-outline-light btn-lg">Join as Buyer</a>
+                            <a asp-controller="Marketplace" asp-action="Index" class="btn btn-outline-light btn-lg">Explore Marketplace</a>
+                        }
+                    </div>
+                </div>
+                <div class="col-lg-4 d-none d-lg-block">
+                    <div class="p-4 rounded-3 text-white border border-light border-opacity-25" style="background: rgba(255,255,255,0.08);">
+                        <div class="text-center mb-3 p-3 bg-white rounded-3 shadow-sm">
+                            <img src="~/images/bhaavbridge_logo.png" alt="BhaavBridge Logo" class="img-fluid" style="max-height: 75px;" asp-append-version="true" />
+                        </div>
+                        <h6 class="text-uppercase tracking-wider text-light small mb-3">Core Platform Principles</h6>
+                        <ul class="list-unstyled mb-0 d-flex flex-column gap-3 small">
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="badge bg-white text-dark rounded-pill mt-1">1</span>
+                                <div><strong>Fair Realization:</strong> Net Daam calculations factor in transport, loading, and handling costs before you decide.</div>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="badge bg-white text-dark rounded-pill mt-1">2</span>
+                                <div><strong>Transparent Benchmarks:</strong> Track official Mandi reference prices to gauge prevailing market trends.</div>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="badge bg-white text-dark rounded-pill mt-1">3</span>
+                                <div><strong>Direct Workflow:</strong> Eliminate unauthorized intermediaries with direct counteroffer negotiations.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Features Section -->
-    <div class="row g-4 py-3 row-cols-1 row-cols-lg-3">
-        <div class="col">
-            <div class="card h-100 shadow-sm border-0 border-top border-4 border-success">
-                <div class="card-body">
-                    <div class="fs-1 text-success mb-2">🚜</div>
-                    <h4 class="card-title fw-bold">For Farmers</h4>
-                    <p class="card-text text-muted">
-                        Publish your harvest lots with variety, grade, quantity, and asking price. 
-                        Receive offers directly from buyers and counter with your terms.
+    <!-- 3-Step Simple Workflow -->
+    <section class="mb-5">
+        <div class="text-center mb-4">
+            <span class="text-uppercase text-secondary fw-semibold small tracking-wider">How It Works</span>
+            <h2 class="h3 fw-bold mt-1">A Simple, Three-Step Trading Process</h2>
+            <p class="text-secondary small max-w-600 mx-auto">Built specifically for intuitive, friction-free transactions between agricultural producers and buyers.</p>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card h-100 border p-3 bg-white text-center">
+                    <div class="bb-step-num bb-step-num--1 mx-auto mb-3">1</div>
+                    <h5 class="fw-bold mb-2">Farmer Publishes Harvest</h5>
+                    <p class="text-secondary small mb-0">
+                        Create lot details including crop variety, quality grade, quantity in quintals, harvest date, and baseline asking price.
                     </p>
                 </div>
-                <div class="card-footer bg-transparent border-0">
-                    <span class="badge bg-success-subtle text-success">Zero Middlemen</span>
-                </div>
             </div>
-        </div>
-
-        <div class="col">
-            <div class="card h-100 shadow-sm border-0 border-top border-4 border-primary">
-                <div class="card-body">
-                    <div class="fs-1 text-primary mb-2">🛒</div>
-                    <h4 class="card-title fw-bold">For Buyers</h4>
-                    <p class="card-text text-muted">
-                        Explore verified published listings across districts and states. 
-                        Submit competitive offers, specify haulage/packaging terms, and negotiate directly.
+            <div class="col-md-4">
+                <div class="card h-100 border p-3 bg-white text-center">
+                    <div class="bb-step-num bb-step-num--2 mx-auto mb-3">2</div>
+                    <h5 class="fw-bold mb-2">Buyer Submits an Offer</h5>
+                    <p class="text-secondary small mb-0">
+                        Buyers discover verified available lots, propose an offer price per quintal, and outline estimated haulage and handling provisions.
                     </p>
                 </div>
-                <div class="card-footer bg-transparent border-0">
-                    <span class="badge bg-primary-subtle text-primary">Direct Discovery</span>
-                </div>
             </div>
-        </div>
-
-        <div class="col">
-            <div class="card h-100 shadow-sm border-0 border-top border-4 border-warning">
-                <div class="card-body">
-                    <div class="fs-1 text-warning mb-2">⚖️</div>
-                    <h4 class="card-title fw-bold">Net Daam Comparison</h4>
-                    <p class="card-text text-muted">
-                        Compare estimated net realization after farmer-borne expenses (haulage, commission, packaging). 
-                        Evaluate against official APMC reference prices.
+            <div class="col-md-4">
+                <div class="card h-100 border p-3 bg-white text-center">
+                    <div class="bb-step-num bb-step-num--3 mx-auto mb-3">3</div>
+                    <h5 class="fw-bold mb-2">Farmer Compares &amp; Decides</h5>
+                    <p class="text-secondary small mb-0">
+                        Evaluate offers ranked by Estimated Net Daam. Counteroffer to adjust terms, or accept to establish a confirmed order.
                     </p>
                 </div>
-                <div class="card-footer bg-transparent border-0">
-                    <span class="badge bg-warning-subtle text-dark">Fair Pricing</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Modules / Features Section -->
+    <section class="mb-5">
+        <div class="text-center mb-4">
+            <span class="text-uppercase text-secondary fw-semibold small tracking-wider">Platform Capabilities</span>
+            <h2 class="h3 fw-bold mt-1">Engineered for Agricultural Clarity</h2>
+            <p class="text-secondary small max-w-600 mx-auto">Everything you need to trade agricultural commodities transparently and securely.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- 1. Direct Harvest Marketplace -->
+            <div class="col-md-6 col-lg-4">
+                <div class="bb-feature-card">
+                    <div class="bb-feature-icon bb-feature-icon--green">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z"/></svg>
+                    </div>
+                    <h3>1. Direct Harvest Marketplace</h3>
+                    <p>
+                        Discover published produce lots filtered by crop variety, district, state, quantity, and asking price. Directly connect buyers with source farmers without intermediary gatekeeping.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. Transparent Buyer Offers -->
+            <div class="col-md-6 col-lg-4">
+                <div class="bb-feature-card">
+                    <div class="bb-feature-icon bb-feature-icon--blue">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"/></svg>
+                    </div>
+                    <h3>2. Transparent Buyer Offers</h3>
+                    <p>
+                        Structured bids detail commodity price alongside logistics terms, including haulage, loading, and handling fees. Negotiate back and forth with clear revision histories.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3. Net Daam Comparison -->
+            <div class="col-md-6 col-lg-4">
+                <div class="bb-feature-card">
+                    <div class="bb-feature-icon bb-feature-icon--gold">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
+                    </div>
+                    <h3>3. Net Daam Comparison</h3>
+                    <p>
+                        Never evaluate gross prices in isolation. Net Daam automatically calculates estimated net realization after all farmer-borne operational costs are accounted for.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4. Market Reference Prices -->
+            <div class="col-md-6 col-lg-4">
+                <div class="bb-feature-card">
+                    <div class="bb-feature-icon bb-feature-icon--dark">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M1 11a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3zm6-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7zm6-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V2z"/></svg>
+                    </div>
+                    <h3>4. Market Reference Prices</h3>
+                    <p>
+                        Dated mandi benchmarks curated from official government and APMC sources. Compare minimum, modal, and maximum prices to substantiate your counteroffers.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5. Order Management -->
+            <div class="col-md-6 col-lg-4">
+                <div class="bb-feature-card">
+                    <div class="bb-feature-icon bb-feature-icon--green">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2l-2.218-.887zm3.564 1.426L5.596 5 8 5.961 14.154 3.5l-2.404-.961zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6zM7.443.184a1.5 1.5 0 0 1 1.114 0l6.229 2.492A1.5 1.5 0 0 1 16 4.068v9.864a1.5 1.5 0 0 1-.942 1.39l-6.23 2.492a1.5 1.5 0 0 1-1.114 0l-6.23-2.492A1.5 1.5 0 0 1 0 13.932V4.068a1.5 1.5 0 0 1 .942-1.39L7.443.184z"/></svg>
+                    </div>
+                    <h3>5. Order Management</h3>
+                    <p>
+                        Once an offer is accepted, the deal locks into an orderly fulfilment record with defined status progression: Placed, Confirmed, Ready for Pickup, and Completed.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Call to action card -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 p-4 border-0 text-white" style="background: var(--bb-secondary); border-radius: var(--bb-radius);">
+                    <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                            <span class="badge bg-white text-dark mb-2">Get Started</span>
+                            <h3 class="h5 fw-bold text-white mb-2">Ready to Trade with Full Pricing Visibility?</h3>
+                            <p class="text-white-50 small mb-4">Register in minutes as a verified farmer or produce buyer.</p>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a asp-controller="Account" asp-action="FarmerRegister" class="btn btn-light btn-sm text-start fw-semibold">Register as Farmer &rarr;</a>
+                            <a asp-controller="Account" asp-action="BuyerRegister" class="btn btn-outline-light btn-sm text-start fw-semibold">Register as Buyer &rarr;</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- Workflow Steps -->
-    <div class="card mt-4 border-0 shadow-sm bg-light">
-        <div class="card-body p-4">
-            <h4 class="text-center fw-bold mb-4">How BhaavBridge Works</h4>
-            <div class="row text-center g-3">
-                <div class="col-md-3">
-                    <div class="p-3 bg-white rounded shadow-sm h-100">
-                        <span class="badge bg-success rounded-pill px-3 py-2 fs-6 mb-2">Step 1</span>
-                        <h6 class="fw-bold mt-2">Publish Lot</h6>
-                        <p class="text-muted small mb-0">Farmer creates draft lot and publishes when ready.</p>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="p-3 bg-white rounded shadow-sm h-100">
-                        <span class="badge bg-primary rounded-pill px-3 py-2 fs-6 mb-2">Step 2</span>
-                        <h6 class="fw-bold mt-2">Submit Offer</h6>
-                        <p class="text-muted small mb-0">Buyer discovers lot and proposes price & cost terms.</p>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="p-3 bg-white rounded shadow-sm h-100">
-                        <span class="badge bg-warning text-dark rounded-pill px-3 py-2 fs-6 mb-2">Step 3</span>
-                        <h6 class="fw-bold mt-2">Negotiate Terms</h6>
-                        <p class="text-muted small mb-0">Farmer counters or accepts using Net Daam analysis.</p>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="p-3 bg-white rounded shadow-sm h-100">
-                        <span class="badge bg-dark rounded-pill px-3 py-2 fs-6 mb-2">Step 4</span>
-                        <h6 class="fw-bold mt-2">Fulfill Order</h6>
-                        <p class="text-muted small mb-0">Accepted deal locks into an order for pickup and completion.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    </section>
 </div>

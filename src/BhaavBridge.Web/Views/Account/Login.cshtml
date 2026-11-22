@@ -1,69 +1,65 @@
-
 @model LoginViewModel
-
 @{
-    ViewData["Title"] = "Login";
+    ViewData["Title"] = "Sign In";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-5 col-lg-4">
-
-        <h2 class="mb-3 text-center">Login to BhaavBridge</h2>
-
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                @TempData["SuccessMessage"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        }
-
-        <form asp-controller="Account"
-              asp-action="Login"
-              asp-route-returnUrl="@ViewData["ReturnUrl"]"
-              method="post">
-
-            <div asp-validation-summary="ModelOnly"
-                 class="alert alert-danger" role="alert"></div>
-
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control" autocomplete="email" />
-                <span asp-validation-for="Email" class="text-danger small"></span>
+<div class="container py-4">
+    <div class="bb-auth-wrapper">
+        <div class="bb-auth-card">
+            <div class="text-center mb-3">
+                <img src="~/images/bhaavbridge_logo.png" alt="BhaavBridge" height="46" class="mb-2" asp-append-version="true" />
+                <h2 class="h4 mb-1">Welcome Back</h2>
+                <div class="bb-auth-subtitle mb-0">Sign in to your BhaavBridge account</div>
             </div>
 
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label"></label>
-                <input asp-for="Password" class="form-control" autocomplete="current-password" />
-                <span asp-validation-for="Password" class="text-danger small"></span>
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <form asp-controller="Account"
+                  asp-action="Login"
+                  asp-route-returnUrl="@ViewData["ReturnUrl"]"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-3" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email Address</label>
+                    <input asp-for="Email" class="form-control" placeholder="name@example.com" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" class="form-control" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" autocomplete="current-password" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input asp-for="RememberMe" class="form-check-input" id="RememberMeCheck" />
+                    <label asp-for="RememberMe" class="form-check-label small" for="RememberMeCheck">Keep me signed in</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Sign In</button>
+            </form>
+
+            <div class="bb-auth-divider">
+                <span>New to BhaavBridge?</span>
             </div>
 
-            <div class="form-check mb-3">
-                <input asp-for="RememberMe" class="form-check-input" />
-                <label asp-for="RememberMe" class="form-check-label"></label>
+            <div class="d-grid gap-2">
+                <a asp-controller="Account" asp-action="FarmerRegister" class="btn btn-outline-success btn-sm">
+                    Register as Farmer &rarr;
+                </a>
+                <a asp-controller="Account" asp-action="BuyerRegister" class="btn btn-outline-primary btn-sm">
+                    Register as Buyer &rarr;
+                </a>
             </div>
-
-            <button type="submit" class="btn btn-primary w-100">Login</button>
-        </form>
-
-        <hr />
-
-        <p class="text-center">Don't have an account?</p>
-
-        <div class="d-grid gap-2">
-            <a asp-controller="Account"
-               asp-action="FarmerRegister"
-               class="btn btn-outline-success">
-                Register as Farmer
-            </a>
-
-            <a asp-controller="Account"
-               asp-action="BuyerRegister"
-               class="btn btn-outline-primary">
-                Register as Buyer
-            </a>
         </div>
-
     </div>
 </div>
 

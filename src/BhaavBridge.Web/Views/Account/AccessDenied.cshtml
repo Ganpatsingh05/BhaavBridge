@@ -2,20 +2,17 @@
     ViewData["Title"] = "Access Denied";
 }
 
-<div class="container mt-5 text-center">
-
-    <h1 class="text-danger">Access Denied</h1>
-
-    <h4>You don't have permission to access this page.</h4>
-
-    <p class="text-muted mt-3">
-        Your account does not have the required role.
-    </p>
-
-    <a asp-controller="Home"
-       asp-action="Index"
-       class="btn btn-primary mt-3">
-        Return to Home
-    </a>
-
+<div class="container py-5">
+    <div class="bb-empty-state max-w-500 mx-auto" style="max-width: 500px;">
+        <div class="bb-empty-icon text-danger" style="background: #FDEDEC;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+        </div>
+        <h3 class="fw-bold mb-2">Access Denied</h3>
+        <p class="text-secondary small mb-4">
+            You do not have the required permissions or role to view this page. If you believe this is in error, please contact platform support or switch to an authorized role.
+        </p>
+        <div class="d-flex justify-content-center gap-2">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Return to Home</a>
+        </div>
+    </div>
 </div>

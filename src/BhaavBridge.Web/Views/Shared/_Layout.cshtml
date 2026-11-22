@@ -4,24 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - BhaavBridge</title>
-    <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/BhaavBridge.Web.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand fw-bold text-success" asp-area="" asp-controller="Home" asp-action="Index">🌾 BhaavBridge</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-lg bb-navbar py-2">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/bhaavbridge_logo.png" alt="BhaavBridge" class="bb-brand-logo" asp-append-version="true" />
+                </a>
+                <button class="navbar-toggler border-0 shadow-none p-1" type="button" data-bs-toggle="collapse" data-bs-target="#bbNavbar"
+                        aria-controls="bbNavbar" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="collapse navbar-collapse" id="bbNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
 
                         @if (User.Identity?.IsAuthenticated == true)
@@ -29,114 +30,149 @@
                             @if (User.IsInRole("Farmer"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="ProduceLot" asp-action="Index">My Lots</a>
+                                    <a class="nav-link" asp-controller="Dashboard" asp-action="Farmer">Dashboard</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="Dashboard" asp-action="Farmer">Dashboard</a>
+                                    <a class="nav-link" asp-controller="ProduceLot" asp-action="Index">My Lots</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="Offer" asp-action="Incoming">Incoming Offers</a>
+                                    <a class="nav-link" asp-controller="Offer" asp-action="Incoming">Incoming Offers</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="Order" asp-action="FarmerOrders">My Orders</a>
+                                    <a class="nav-link" asp-controller="Order" asp-action="FarmerOrders">My Orders</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="MarketReferencePrice" asp-action="Index">Market Prices</a>
+                                    <a class="nav-link" asp-controller="MarketReferencePrice" asp-action="Index">Market Prices</a>
                                 </li>
                             }
 
                             @if (User.IsInRole("Buyer"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="Marketplace" asp-action="Index">Marketplace</a>
+                                    <a class="nav-link" asp-controller="Dashboard" asp-action="Buyer">Dashboard</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="Dashboard" asp-action="Buyer">Dashboard</a>
+                                    <a class="nav-link" asp-controller="Marketplace" asp-action="Index">Marketplace</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="Offer" asp-action="MyOffers">My Offers</a>
+                                    <a class="nav-link" asp-controller="Offer" asp-action="MyOffers">My Offers</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="Order" asp-action="BuyerOrders">My Orders</a>
+                                    <a class="nav-link" asp-controller="Order" asp-action="BuyerOrders">My Orders</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="MarketReferencePrice" asp-action="Index">Market Prices</a>
+                                    <a class="nav-link" asp-controller="MarketReferencePrice" asp-action="Index">Market Prices</a>
                                 </li>
                             }
 
                             @if (User.IsInRole("Administrator"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="Crop" asp-action="Index">Crops</a>
+                                    <a class="nav-link" asp-controller="Dashboard" asp-action="Admin">Dashboard</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="Dashboard" asp-action="Admin">Dashboard</a>
+                                    <a class="nav-link" asp-controller="Crop" asp-action="Index">Crops</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="Order" asp-action="All">All Orders</a>
+                                    <a class="nav-link" asp-controller="MarketReferencePrice" asp-action="Index">Market Prices</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-controller="MarketReferencePrice" asp-action="Index">Market Prices</a>
+                                    <a class="nav-link" asp-controller="Order" asp-action="All">All Orders</a>
                                 </li>
                             }
                         }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Marketplace" asp-action="Index">Marketplace</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="MarketReferencePrice" asp-action="Index">Market Prices</a>
+                            </li>
+                        }
                     </ul>
 
-                    <ul class="navbar-nav ms-auto align-items-center">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item me-2">
+                            <li class="nav-item">
                                 @if (User.IsInRole("Farmer"))
                                 {
-                                    <span class="badge bg-success">🌾 Farmer: @User.Identity.Name</span>
+                                    <a class="bb-user-badge bb-user-badge--farmer text-decoration-none" asp-controller="Profile" asp-action="Farmer" title="Manage Profile">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/></svg>
+                                        <span>Farmer &bull; @User.Identity.Name</span>
+                                    </a>
                                 }
                                 else if (User.IsInRole("Buyer"))
                                 {
-                                    <span class="badge bg-primary">🛒 Buyer: @User.Identity.Name</span>
+                                    <a class="bb-user-badge bb-user-badge--buyer text-decoration-none" asp-controller="Profile" asp-action="Buyer" title="Manage Profile">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/></svg>
+                                        <span>Buyer &bull; @User.Identity.Name</span>
+                                    </a>
                                 }
                                 else if (User.IsInRole("Administrator"))
                                 {
-                                    <span class="badge bg-warning text-dark">⚙️ Admin: @User.Identity.Name</span>
+                                    <span class="bb-user-badge bb-user-badge--admin">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 16 16"><path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/><path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319z"/></svg>
+                                        <span>Admin &bull; @User.Identity.Name</span>
+                                    </span>
                                 }
                                 else
                                 {
-                                    <span class="badge bg-secondary">@User.Identity.Name</span>
+                                    <span class="bb-user-badge">@User.Identity.Name</span>
                                 }
                             </li>
                             <li class="nav-item">
                                 <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+                                    <button type="submit" class="btn btn-outline-danger btn-sm w-100">Sign Out</button>
                                 </form>
                             </li>
                         }
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Login</a>
+                                <a class="nav-link fw-semibold" asp-controller="Account" asp-action="Login">Sign In</a>
                             </li>
                             <li class="nav-item">
-                                <a class="btn btn-outline-success btn-sm ms-2" asp-controller="Account" asp-action="FarmerRegister">Farmer Register</a>
+                                <a class="btn btn-outline-success btn-sm" asp-controller="Account" asp-action="FarmerRegister">Farmer Register</a>
                             </li>
                             <li class="nav-item">
-                                <a class="btn btn-outline-primary btn-sm ms-2" asp-controller="Account" asp-action="BuyerRegister">Buyer Register</a>
+                                <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="BuyerRegister">Buyer Register</a>
                             </li>
                         }
                     </ul>
-              </div>
+                </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
+    <main role="main" class="bb-main flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="bb-footer mt-auto">
         <div class="container">
-            &copy; 2026 - BhaavBridge — Know the offer. Compare the value. Make the right deal.
+            <div class="row align-items-center gy-3">
+                <div class="col-md-6 text-center text-md-start">
+                    <img src="~/images/bhaavbridge_logo.png" alt="BhaavBridge" height="34" class="mb-2" asp-append-version="true" />
+                    <div class="text-secondary small">Know the offer. Compare the value. Make the right deal.</div>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <ul class="list-inline mb-0 small">
+                        <li class="list-inline-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="list-inline-item">&bull;</li>
+                        <li class="list-inline-item"><a asp-controller="Marketplace" asp-action="Index">Marketplace</a></li>
+                        <li class="list-inline-item">&bull;</li>
+                        <li class="list-inline-item"><a asp-controller="MarketReferencePrice" asp-action="Index">Market Prices</a></li>
+                        <li class="list-inline-item">&bull;</li>
+                        <li class="list-inline-item"><a asp-controller="Home" asp-action="Privacy">Privacy Policy</a></li>
+                    </ul>
+                    <div class="text-muted mt-1 small">&copy; @DateTime.UtcNow.Year BhaavBridge. All rights reserved.</div>
+                </div>
+            </div>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

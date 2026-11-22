@@ -1,6 +1,6 @@
 @model BhaavBridge.Web.Models.ViewModels.ProduceLotSummaryViewModel
 @{
-    ViewData["Title"] = $"Lot — {Model.CropName}";
+    ViewData["Title"] = $"Lot #{Model.ProduceLotId} — {Model.CropName}";
     var badgeClass = Model.Status switch
     {
         "Draft"     => "bg-secondary",
@@ -10,49 +10,99 @@
     };
 }
 
-<div class="container mt-4" style="max-width:720px;">
-    <div class="d-flex justify-content-between align-items-start mb-2">
-        <h2>🌾 @Model.CropName
-            @if (!string.IsNullOrWhiteSpace(Model.Variety))
-            { <small class="text-muted fs-5">— @Model.Variety</small> }
-        </h2>
-        <span class="badge @badgeClass fs-6">@Model.Status</span>
+<div class="container py-4" style="max-width: 820px;">
+    <!-- Breadcrumb / Back -->
+    <div class="mb-3">
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
+            Back to My Lots
+        </a>
     </div>
-    <hr />
 
-    <dl class="row">
-        <dt class="col-sm-4">Quality Grade</dt>
-        <dd class="col-sm-8">@(Model.QualityGrade ?? "—")</dd>
+    <div class="bb-detail-card shadow-sm">
+        <div class="bb-detail-header">
+            <div>
+                <h2 class="text-white">@Model.CropName</h2>
+                @if (!string.IsNullOrWhiteSpace(Model.Variety))
+                {
+                    <span class="text-white-50 small">Variety: @Model.Variety</span>
+                }
+            </div>
+            <span class="badge @badgeClass fs-6 px-3 py-1">@Model.Status</span>
+        </div>
 
-        <dt class="col-sm-4">Quantity</dt>
-        <dd class="col-sm-8">@Model.QuantityQuintals.ToString("N2") quintals</dd>
+        <div class="bb-detail-body">
+            <!-- Key Figures Banner -->
+            <div class="row g-3 p-3 bg-light rounded-3 mb-4 border">
+                <div class="col-6 col-md-3">
+                    <span class="text-secondary small d-block">Quantity Listed</span>
+                    <strong class="fs-5 text-dark">@Model.QuantityQuintals.ToString("N2")</strong>
+                    <span class="text-secondary small">quintals</span>
+                </div>
+                <div class="col-6 col-md-3">
+                    <span class="text-secondary small d-block">Asking Price</span>
+                    <strong class="fs-5 text-success">₹@Model.AskingPricePerQuintal.ToString("N2")</strong>
+                    <span class="text-secondary small">/qtl</span>
+                </div>
+                <div class="col-6 col-md-3">
+                    <span class="text-secondary small d-block">Gross Lot Value</span>
+                    <strong class="fs-5 text-dark">₹@((Model.AskingPricePerQuintal * Model.QuantityQuintals).ToString("N2"))</strong>
+                </div>
+                <div class="col-6 col-md-3">
+                    <span class="text-secondary small d-block">Quality Grade</span>
+                    <span class="badge bg-secondary-subtle text-dark fs-6 mt-1">@(Model.QualityGrade ?? "Standard FAQ")</span>
+                </div>
+            </div>
 
-        <dt class="col-sm-4">Harvest Date</dt>
-        <dd class="col-sm-8">@Model.HarvestDate.ToString("dd MMM yyyy")</dd>
+            <!-- Detailed Specifications -->
+            <h5 class="fw-semibold mb-3">Lot Information</h5>
+            <dl class="row bb-dl border-bottom pb-3 mb-3">
+                <dt class="col-sm-4">Harvest Date</dt>
+                <dd class="col-sm-8">@Model.HarvestDate.ToString("dd MMMM yyyy")</dd>
 
-        <dt class="col-sm-4">Location</dt>
-        <dd class="col-sm-8">@Model.District, @Model.State</dd>
+                <dt class="col-sm-4">Storage Location</dt>
+                <dd class="col-sm-8">@Model.District, @Model.State</dd>
 
-        <dt class="col-sm-4">Asking Price</dt>
-        <dd class="col-sm-8"><strong>₹@Model.AskingPricePerQuintal.ToString("N2")</strong> per quintal</dd>
+                <dt class="col-sm-4">Registered Producer</dt>
+                <dd class="col-sm-8">@Model.FarmerName</dd>
 
-        <dt class="col-sm-4">Gross Value (est.)</dt>
-        <dd class="col-sm-8">₹@((Model.AskingPricePerQuintal * Model.QuantityQuintals).ToString("N2"))</dd>
+                <dt class="col-sm-4">Creation Timestamp</dt>
+                <dd class="col-sm-8">@Model.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</dd>
 
-        <dt class="col-sm-4">Farmer</dt>
-        <dd class="col-sm-8">@Model.FarmerName</dd>
+                @if (!string.IsNullOrWhiteSpace(Model.Description))
+                {
+                    <dt class="col-sm-4">Description</dt>
+                    <dd class="col-sm-8">@Model.Description</dd>
+                }
+            </dl>
 
-        <dt class="col-sm-4">Listed On</dt>
-        <dd class="col-sm-8">@Model.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</dd>
+            <!-- Status Guidance -->
+            <div class="p-3 bg-light rounded-3 border">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div>
+                        <span class="fw-semibold text-dark">Status: @Model.Status</span>
+                        <div class="text-secondary small">
+                            @if (Model.Status == "Draft")
+                            {
+                                <span>This lot is currently private. Click Publish on your Lots list to make it visible to buyers.</span>
+                            }
+                            else if (Model.Status == "Published")
+                            {
+                                <span>Visible on the public marketplace. Buyers can submit binding purchase offers.</span>
+                            }
+                            else
+                            {
+                                <span>This lot has been closed or fulfilled. Further offers are disabled.</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-        @if (!string.IsNullOrWhiteSpace(Model.Description))
-        {
-            <dt class="col-sm-4">Description</dt>
-            <dd class="col-sm-8">@Model.Description</dd>
-        }
-    </dl>
-
-    <div class="mt-3">
-        <a asp-action="Index" class="btn btn-secondary">← Back to My Lots</a>
+        <div class="bb-detail-footer d-flex justify-content-between align-items-center">
+            <span class="text-secondary small">Lot Reference: #@Model.ProduceLotId</span>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Return to My Lots</a>
+        </div>
     </div>
 </div>

@@ -1,82 +1,97 @@
-
 @model FarmerRegisterViewModel
-
 @{
     ViewData["Title"] = "Farmer Registration";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-7 col-lg-6">
-        <h2 class="mb-3">Farmer Registration</h2>
-        <p class="text-muted">Create your farmer account on BhaavBridge.</p>
-
-        <form asp-controller="Account"
-              asp-action="FarmerRegister"
-              method="post">
-
-            <div asp-validation-summary="ModelOnly"
-                 class="text-danger mb-3"></div>
-
-            <div class="mb-3">
-                <label asp-for="FullName" class="form-label"></label>
-                <input asp-for="FullName" class="form-control" />
-                <span asp-validation-for="FullName" class="text-danger"></span>
+<div class="container py-4">
+    <div class="bb-auth-wrapper">
+        <div class="bb-auth-card bb-auth-wide">
+            <div class="text-center mb-3">
+                <img src="~/images/bhaavbridge_logo.png" alt="BhaavBridge" height="46" class="mb-2" asp-append-version="true" />
+                <div><span class="badge bg-success-subtle text-success px-3 py-1 mb-2">Farmer Account</span></div>
+                <h2 class="h4 mb-1">Register as a Farmer</h2>
+                <div class="bb-auth-subtitle mb-0">Publish harvest lots and receive direct offers from verified buyers</div>
             </div>
 
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
+            <form asp-controller="Account"
+                  asp-action="FarmerRegister"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-3" role="alert"></div>
+
+                <div class="bb-form-section mt-0">Personal &amp; Access Details</div>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label asp-for="FullName" class="form-label">Full Name *</label>
+                        <input asp-for="FullName" class="form-control" placeholder="e.g. Ramesh Kumar" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Email" class="form-label">Email Address *</label>
+                        <input asp-for="Email" class="form-control" placeholder="farmer@example.com" autocomplete="email" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Password" class="form-label">Password *</label>
+                        <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="ConfirmPassword" class="form-label">Confirm Password *</label>
+                        <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="bb-form-section">Farm &amp; Location Details</div>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label asp-for="FarmName" class="form-label">Farm / Holding Name</label>
+                        <input asp-for="FarmName" class="form-control" placeholder="e.g. Green Acres Farm (optional)" />
+                        <span asp-validation-for="FarmName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="Village" class="form-label">Village / Town *</label>
+                        <input asp-for="Village" class="form-control" placeholder="Village" />
+                        <span asp-validation-for="Village" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="District" class="form-label">District *</label>
+                        <input asp-for="District" class="form-control" placeholder="District" />
+                        <span asp-validation-for="District" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="State" class="form-label">State *</label>
+                        <input asp-for="State" class="form-control" placeholder="State" />
+                        <span asp-validation-for="State" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
+                        Complete Farmer Registration
+                    </button>
+                </div>
+            </form>
+
+            <div class="bb-auth-divider">
+                <span>Already registered?</span>
             </div>
 
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label"></label>
-                <input asp-for="Password" class="form-control" />
-                <span asp-validation-for="Password" class="text-danger"></span>
+            <div class="text-center">
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-secondary btn-sm w-100">
+                    Sign In to Existing Account
+                </a>
             </div>
-
-            <div class="mb-3">
-                <label asp-for="ConfirmPassword" class="form-label"></label>
-                <input asp-for="ConfirmPassword" class="form-control" />
-                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-            </div>
-
-            <hr />
-            <h5>Farm Details</h5>
-
-            <div class="mb-3">
-                <label asp-for="Village" class="form-label"></label>
-                <input asp-for="Village" class="form-control" />
-                <span asp-validation-for="Village" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label asp-for="District" class="form-label"></label>
-                <input asp-for="District" class="form-control" />
-                <span asp-validation-for="District" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label asp-for="State" class="form-label"></label>
-                <input asp-for="State" class="form-control" />
-                <span asp-validation-for="State" class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label asp-for="FarmName" class="form-label"></label>
-                <input asp-for="FarmName" class="form-control" />
-                <span asp-validation-for="FarmName" class="text-danger"></span>
-            </div>
-
-            <button type="submit" class="btn btn-success w-100">
-                Register as Farmer
-            </button>
-        </form>
-
-        <p class="mt-3">
-            Already registered?
-            <a asp-controller="Account" asp-action="Login">Log in</a>
-        </p>
+        </div>
     </div>
 </div>
 

@@ -1,7 +1,35 @@
 @model BhaavBridge.Web.Models.ViewModels.MarketReferencePriceFormViewModel
-@{ ViewData["Title"] = "Add Market Reference Price"; }
-<div class="container mt-4" style="max-width:850px">
-<h2>Add Market Reference Price</h2><p class="text-muted">Enter a dated price and its source. Do not present an unverified value as a live mandi price.</p>
-<form asp-action="Create" method="post" class="card card-body">@Html.AntiForgeryToken()<partial name="_Form" model="Model" /><div class="d-flex gap-2"><button class="btn btn-success">Save Reference Price</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div></form>
+@{
+    ViewData["Title"] = "Add Market Reference Price";
+}
+
+<div class="container py-4" style="max-width: 800px;">
+    <!-- Breadcrumb / Back -->
+    <div class="mb-3">
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
+            Back to Reference Prices
+        </a>
+    </div>
+
+    <div class="card shadow-sm border bg-white p-4">
+        <div class="bb-page-header mb-3">
+            <h2>Add Market Reference Price</h2>
+            <div class="bb-subtitle">Enter a verified, dated price benchmark with its authoritative source.</div>
+        </div>
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <partial name="_Form" model="Model" />
+
+            <div class="d-flex flex-wrap gap-2 pt-2">
+                <button type="submit" class="btn btn-primary fw-semibold">Save Reference Price</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
 </div>
-@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
