@@ -282,7 +282,7 @@ All modules appear and behave as one consistent application. Ganpat completed vi
 ---
 
 ## Phase 8 — Final QA and Submission
-**Target:** 16 November 2026 | **Status:** 🔄 In Progress — UI/logo commit `5e72401` is pushed and builds successfully; post-redesign regression and final release freeze remain  
+**Target:** 16 November 2026 | **Status:** 🔄 In Progress — Phase 7 approved; final QA confirmation and release freeze remain  
 **Owners:** all members.
 
 ### Tasks
@@ -291,14 +291,14 @@ All modules appear and behave as one consistent application. Ganpat completed vi
 - [x] Run authentication and authorization regression tests across Farmer, Buyer and Administrator roles.
 - [x] Run API/Postman regression collection (`docs/BhaavBridge API.postman_collection.json`) with role and authorization checks.
 - [x] Fix critical and major defects identified during the completed baseline regression.
-- [ ] Re-run the primary browser workflow after UI commit `5e72401` and confirm no UI regression.
+- [x] Ganpat approved the redesigned UI and confirmed the primary browser workflow, dashboards, marketplace/offer workflow and mobile/tablet presentation after UI commit `5e72401` on 22 November 2026.
 - [x] Prepare ER diagram and data mapping (documented in `docs/DATABASE_DESIGN.md`).
 - [x] Prepare screenshots and final report (confirmed complete by Ganpat).
 - [x] Complete README and clean setup instructions (`README.md` and `docs/DATABASE_SETUP.md`).
 - [x] Record SDK, framework and package versions (.NET SDK 10.0.400, EF Core 10.0.14, SQL Server 2025 Express).
 - [x] Verify setup on another member's machine.
 - [x] Prepare each member's viva explanation.
-- [ ] Freeze final release candidate after UI acceptance and final QA.
+- [ ] Freeze final release candidate after final QA.
 
 ### Tests
 - [x] Solution builds cleanly (0 Warning(s), 0 Error(s)).
@@ -364,7 +364,7 @@ Ganpat ran the database smoke check after the latest Phase 5/6 additions. Result
 ## Audit summary — 21 November 2026
 
 - **Completed phase gates:** 0, 1, 2, 4, 5, 6 and 7.
-- **Still open:** Phase 3 screenshot attachment/team sign-off; Phase 8 final QA confirmation and release freeze. Phase 7 was approved by Ganpat on 22 November 2026.
+- **Still open:** Phase 3 screenshot attachment/team sign-off; Phase 8 final QA confirmation and release freeze. Phase 7 was approved and Issue #8 closed by Ganpat on 22 November 2026.
 - **Repository integration:** no open PRs; latest `main` commit is `5e72401`.
 - **Latest local verification:** UI/logo changes pushed; subsequent solution build succeeded; the app had been started successfully.
-- **Do not mark Phases 3, 7 or 8 Done yet.** Phase 3 still needs screenshot attachment/team approval; Phase 7 needs post-redesign regression and visual acceptance; Phase 8 needs final defect confirmation and release freeze.
+- **Do not mark Phases 3 or 8 Done yet.** Phase 3 still needs screenshot attachment/team approval; Phase 8 needs final defect confirmation and release freeze. Phase 7 is Done.
