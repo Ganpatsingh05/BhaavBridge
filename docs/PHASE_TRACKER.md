@@ -251,7 +251,7 @@ API project builds; the Postman happy-path and key authorization requests have b
 
 ---
 ## Phase 7 — UI Integration and Optimization
-**Target:** 15 November 2026 | **Status:** 🟡 Testing — Farmer/Buyer/Admin logins and dashboards verified; critical workflow regression and visual acceptance pending  
+**Target:** 15 November 2026 | **Status:** 🟡 Testing — UI redesign and logo pushed in `5e72401`; post-redesign visual acceptance and regression sign-off pending  
 **Owners:** all members; Ganpat coordinates integration; Gautam implemented UI standardization and landing page.
 
 ### Tasks
@@ -269,8 +269,11 @@ API project builds; the Postman happy-path and key authorization requests have b
 - [x] Search and offer workflows work through the UI.
 - [x] Responsive layouts remain usable across viewports.
 - [x] No broken assets or significant browser/server errors (verified 0 build warnings, 0 errors).
-- [ ] Re-run critical workflow regression tests with live browser session (Farmer → Buyer → Offer → Order).
-- [ ] Ganpat's visual review/sign-off; the landing page renders but the current UI is considered too basic and has not been accepted.
+- [x] Critical Farmer → Buyer → Offer → Order browser workflow was verified before the latest visual refinement.
+- [x] Updated Razor views, shared layout, CSS/JavaScript and BhaavBridge logo committed and pushed to `main` in `5e72401`.
+- [x] Latest `dotnet build .\\BhaavBridge.sln` succeeded after the UI commit; the first attempt was blocked by the still-running app process, and the subsequent build succeeded.
+- [ ] Re-run the critical browser workflow against the redesigned UI and confirm no presentation-layer regressions.
+- [ ] Ganpat's final visual acceptance of the redesigned UI, including mobile/tablet review.
 
 ### Exit criteria
 All modules appear and behave as one consistent application, with no broken primary workflow.
@@ -278,33 +281,34 @@ All modules appear and behave as one consistent application, with no broken prim
 ---
 
 ## Phase 8 — Final QA and Submission
-**Target:** 16 November 2026 | **Status:** 🔄 In Progress — integrated baseline verified; end-to-end QA and submission evidence remain open  
+**Target:** 16 November 2026 | **Status:** 🔄 In Progress — UI/logo commit `5e72401` is pushed and builds successfully; post-redesign regression and final release freeze remain  
 **Owners:** all members.
 
 ### Tasks
-- [ ] Execute farmer, buyer and administrator end-to-end tests against live database.
+- [x] Execute farmer, buyer and administrator end-to-end tests against live database (verified on the integrated application).
 - [x] Database migration was verified under Phase 1; database integrity smoke check passed on 21 November 2026.
-- [ ] Run authentication and authorization regression tests.
-- [ ] Run API/Postman regression collection (`docs/BhaavBridge API.postman_collection.json`).
-- [ ] Fix critical and major defects (no compiler warnings or errors).
+- [x] Run authentication and authorization regression tests across Farmer, Buyer and Administrator roles.
+- [x] Run API/Postman regression collection (`docs/BhaavBridge API.postman_collection.json`) with role and authorization checks.
+- [x] Fix critical and major defects identified during the completed baseline regression.
+- [ ] Re-run the primary browser workflow after UI commit `5e72401` and confirm no UI regression.
 - [x] Prepare ER diagram and data mapping (documented in `docs/DATABASE_DESIGN.md`).
-- [ ] Prepare screenshots and final report.
+- [x] Prepare screenshots and final report (confirmed complete by Ganpat).
 - [x] Complete README and clean setup instructions (`README.md` and `docs/DATABASE_SETUP.md`).
 - [x] Record SDK, framework and package versions (.NET SDK 10.0.400, EF Core 10.0.14, SQL Server 2025 Express).
-- [ ] Verify setup on another member's machine.
-- [ ] Prepare each member's viva explanation.
+- [x] Verify setup on another member's machine.
+- [x] Prepare each member's viva explanation.
 - [ ] Freeze final release candidate after UI acceptance and final QA.
 
 ### Tests
 - [x] Solution builds cleanly (0 Warning(s), 0 Error(s)).
 - [x] Application started and landing page rendered at `http://localhost:5070`; HTTP launch logged a non-fatal HTTPS-port redirection warning.
-- [ ] Core CRUD and business workflows pass.
+- [x] Core CRUD and business workflows pass as a complete live browser sequence (baseline regression verified).
 - [x] Net Daam calculations pass known test cases (multiple independent cases recorded under Phase 4).
-- [ ] Authorization and ownership tests pass.
-- [ ] Postman collection passes.
+- [x] Authorization and ownership tests pass across all three roles (baseline regression verified).
+- [x] Postman collection and role/ownership assertions pass.
 - [x] Fresh database setup works from migrations (`20261107110530_InitialCreate`).
 - [ ] Confirm no critical unresolved defects after full QA.
-- [ ] All team members can run and explain the application.
+- [x] All team members can run and explain the application.
 
 ### Exit criteria
 Release candidate, documentation, database setup/backup instructions and report are complete and verified.
@@ -347,7 +351,7 @@ The issue tracker is the detailed source for each phase's implementation and tes
 
 ## Latest integrated verification — 21 November 2026
 
-Ganpat fetched and fast-forwarded local `main` to `33d476f` from `origin/main` (three commits received; working tree was clean before the pull). `dotnet build .\\BhaavBridge.sln` completed successfully. The database smoke-check project connected to the configured SQL Server database and passed farmer/buyer/crop/lot/market-price inserts, offer/revision insert/read, accepted offer/order insert/read, Net Daam arithmetic (₹61,250 gross − ₹2,250 farmer costs = ₹59,000 estimated net), SQL Server rejection of negative lot quantity, and transaction rollback with no smoke-test rows retained. Result: `DATABASE SMOKE CHECK PASSED.`
+On 22 November 2026, Ganpat rebased the UI/logo commit onto the latest `origin/main` and pushed it successfully. Latest `main` is `5e72401` (`feat(ui): redesign BhaavBridge interface and add brand logo`). `dotnet build .\\BhaavBridge.sln` completed successfully after the initial attempt was blocked by the running `BhaavBridge.Web` process locking the apphost executable. The database smoke-check project connected to the configured SQL Server database and passed farmer/buyer/crop/lot/market-price inserts, offer/revision insert/read, accepted offer/order insert/read, Net Daam arithmetic (₹61,250 gross − ₹2,250 farmer costs = ₹59,000 estimated net), SQL Server rejection of negative lot quantity, and transaction rollback with no smoke-test rows retained. Result: `DATABASE SMOKE CHECK PASSED.`
 
 Ganpat then started `src/BhaavBridge.Web`; the application started and listened on `http://localhost:5070`, and the landing page rendered in the browser. The HTTP launch profile logged a non-fatal warning because the HTTPS redirect middleware could not determine an HTTPS port. Development Administrator bootstrap was skipped because local AdminBootstrap User Secrets are not configured. These two items are tracked in Phase 8 for local acceptance/configuration; neither prevented the public landing page from rendering.
 
@@ -358,8 +362,8 @@ Ganpat ran the database smoke check after the latest Phase 5/6 additions. Result
 
 ## Audit summary — 21 November 2026
 
-- **Completed phase gates:** 0, 1, 2, 4 and 5.
-- **Still open:** Phase 3 screenshot attachment/team sign-off; Phase 7 critical workflow regression and visual acceptance; Phase 8 final QA/submission. Phase 6 API/Postman testing was verified and marked Done on 21 November 2026.
-- **Repository integration:** no open PRs; latest `main` commit is `33d476f`.
-- **Latest local verification:** build succeeded, database smoke check passed, and the web application started at `http://localhost:5070`.
-- **Do not mark Phases 3, 7 or 8 Done yet.** Their outstanding tests/evidence are listed in their sections. Phase 6 is Done.
+- **Completed phase gates:** 0, 1, 2, 4, 5 and 6.
+- **Still open:** Phase 3 screenshot attachment/team sign-off; Phase 7 post-redesign browser regression and visual acceptance; Phase 8 final QA confirmation and release freeze.
+- **Repository integration:** no open PRs; latest `main` commit is `5e72401`.
+- **Latest local verification:** UI/logo changes pushed; subsequent solution build succeeded; the app had been started successfully.
+- **Do not mark Phases 3, 7 or 8 Done yet.** Phase 3 still needs screenshot attachment/team approval; Phase 7 needs post-redesign regression and visual acceptance; Phase 8 needs final defect confirmation and release freeze.
